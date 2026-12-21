@@ -1,27 +1,157 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Little Banner · Support and privacy</title>
-  <meta name="description" content="Support and privacy information for Little Banner, the offline solo strategy game.">
-  <link rel="canonical" href="https://jamorley90-alt.github.io/evoliq/little-banner/">
-  <link rel="icon" href="app-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Banner | Free offline strategy game for iPhone and Android</title>
+<meta name="description" content="Lead a toy army through 25 turn-based missions. Combine soldiers, capture islands and keep your troops paid. Play offline, free of adverts and in-app purchases.">
+<meta name="theme-color" content="#103c39">
+<link rel="canonical" href="https://jamorley90-alt.github.io/evoliq/little-banner/">
+<link rel="icon" type="image/svg+xml" href="app-icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Little Banner • A little army. A clever plan.">
+<meta property="og:description" content="Can you afford to take the bridge? Play 25 missions of offline strategy for free on iPhone and Android. No adverts or in-app purchases.">
+<meta property="og:url" content="https://jamorley90-alt.github.io/evoliq/little-banner/">
+<meta property="og:image" content="https://jamorley90-alt.github.io/evoliq/little-banner/media/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Little Banner artwork of two toy soldiers facing off below a hilltop castle.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Little Banner","url":"https://jamorley90-alt.github.io/evoliq/little-banner/","image":"https://jamorley90-alt.github.io/evoliq/little-banner/media/social.jpg","genre":"Turn-based strategy","playMode":"SinglePlayer","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"iOS, Android","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"downloadUrl":["https://apps.apple.com/gb/app/little-banner/id6813875160","https://play.google.com/store/apps/details?id=com.jamorley.littlebanner"]}
+</script>
+<style>
+:root{--pine:#103c39;--teal:#006861;--gold:#ffd171;--cream:#fff8ed;--coral:#a23d1b;--line:#d9ccb0;--book:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{background:var(--cream);color:var(--pine);font:1.065rem/1.58 system-ui,-apple-system,sans-serif}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
+a:hover,summary:hover{color:var(--coral)}
+:focus-visible{outline:3px solid #0089af;outline-offset:4px;box-shadow:0 0 0 4px white}
+.wrap{width:min(92%,1100px);margin:auto}
+.skip{position:absolute;top:-9rem;background:white;padding:.6rem;z-index:2}
+.skip:focus{top:.5rem;left:1rem}
+header,nav,footer,.brand,.links{display:flex;align-items:center;gap:clamp(.8rem,3vw,2rem)}
+header,footer{justify-content:space-between;flex-wrap:wrap;padding:.65rem 0;font-size:.91rem;font-weight:700}
+.brand{gap:.35rem;text-decoration:none;font:900 clamp(1.15rem,3vw,1.5rem)/1 var(--book);letter-spacing:-.03em}
+.brand img{width:2.6rem}
+nav a{padding:.65rem 0;text-decoration:none}
+nav a:hover{text-decoration:underline}nav .download{background:var(--pine);color:var(--cream);padding:.45rem .8rem;border-radius:.45rem}nav .download:hover{color:var(--gold)}
+.art{background:var(--pine);border-block:3px solid var(--pine)}
+.scene{position:relative;margin:auto;max-width:1120px}
+.scene>img{width:100%}
+h1{position:absolute;top:36%;left:50%;transform:translateX(-50%);text-align:center;font:900 min(9.5vw,106px)/.9 var(--book);letter-spacing:-.068em;color:var(--pine);text-shadow:0 .035em 0 var(--cream),0 .06em 0 #d69942}
+h1 span{display:block;font-size:.79em;line-height:1.03}
+#play{text-align:center;padding:clamp(1.55rem,3vw,2.5rem) 0 clamp(2.45rem,5vw,4rem);scroll-margin-top:.75rem}
+h2{font:900 clamp(2rem,4.3vw,3.5rem)/1.04 var(--book);letter-spacing:-.045em;text-wrap:balance}
+#play p{max-width:39rem;margin:.9rem auto 1.45rem;text-wrap:balance}
+.stores{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem}
+.stores a{background:var(--pine);color:var(--cream);display:flex;flex-direction:column;justify-content:center;min-width:min(12.8rem,100%);padding:.65rem 1.15rem .8rem;border-radius:.8rem;text-align:center;text-decoration:none;font-weight:750;font-size:1.27rem;line-height:1.25;box-shadow:inset 0 0 0 2px var(--pine),inset 0 0 0 3px #ffffff4a,0 4px 0 #ac7227}
+.stores small{font-weight:550;font-size:.81rem;color:var(--gold)}
+.stores a:hover{background:var(--teal)}
+.watch{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.55rem;font-weight:700;font-size:.96rem;color:var(--teal)}
+.watch:before{content:"";display:block;border-block:.38rem solid transparent;border-left:.6rem solid}
+.block{padding:clamp(2.75rem,6vw,5.5rem) 0}
+.eyebrow{font-size:.79rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;margin-bottom:1rem;color:var(--coral)}
+.dark{background:var(--pine);color:var(--cream)}
+.dark .eyebrow,.dark a,.dark summary{color:var(--gold)}
+.dark a:hover,.dark summary:hover{color:white}
+.split{display:grid;grid-template-columns:1fr 1.38fr;gap:clamp(2rem,4.5vw,4.3rem);align-items:center}
+.split h2{font-size:clamp(2rem,3.75vw,3rem)}
+.split p:not(.eyebrow){margin:1rem 0}
+video{border-radius:.8rem;width:100%;aspect-ratio:16/9;background:#052a28;outline:1px solid #ffdd9455}
+summary{cursor:pointer;font-weight:730;padding:.5rem 0;width:fit-content;text-decoration:underline;text-underline-offset:.26em}
+details p{font-size:.98rem}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.25vw,1.7rem);margin-top:2.3rem}
+figure a{display:block}
+figure img{border:2px solid var(--pine);border-radius:.9rem;box-shadow:0 5px 0 #e1cca6;width:100%}
+figure a:hover img{outline:3px solid var(--gold)}
+figcaption{margin-top:1.1rem;font-size:.96rem;line-height:1.48}
+figcaption strong{display:block;font:700 1.22rem/1.25 var(--book);margin-bottom:.32rem}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);padding:2.5rem 0;border-top:1px solid var(--line)}
+.extra h2{font-size:1.8rem;margin-bottom:.75rem}
+.extra a{display:inline-block;padding:.6rem 0;font-weight:730}
+.extra p{font-size:1rem}
+footer{padding:1.5rem 0;font-weight:500;font-size:.89rem}
+@media(max-width:780px){
+.split{grid-template-columns:1fr;gap:1.2rem}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
+.wrap{width:89%}
+h1{font-size:10vw}
+}
+@media(max-width:550px){
+header{gap:.3rem;font-size:.83rem}
+.brand{gap:.1rem}
+.brand img{width:2rem}
+nav{gap:1rem}
+nav a:first-child,nav .download{display:none}
+.stores{gap:.65rem}
+.stores a{min-width:0;flex:1;padding:.7rem .28rem .83rem;font-size:1.12rem}
+.stores small{font-size:.74rem}
+.extra{grid-template-columns:1fr;gap:1.5rem}
+figcaption{font-size:.91rem}
+figcaption strong{font-size:1.12rem}
+#play p{font-size:1rem}
+}
+@media(max-width:360px){.stores{flex-direction:column}.brand img{display:none}header{justify-content:center;gap:.82rem}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="shell">
-  <header><div class="masthead"><a class="brand" href="./"><img src="app-icon.svg" width="46" height="46" alt="">Little Banner</a><nav aria-label="Main navigation"><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></nav></div></header>
-  <main id="main">
-    <p class="eyebrow">A little army. A clever plan.</p>
-    <h1>Help for your next move.</h1>
-    <p class="lede">Little Banner is an offline, solo strategy game of connected territory, careful spending and toy armies. Find help with playing, saving your progress and understanding your data.</p>
-    <div class="links">
-      <section class="card"><h2>Support</h2><p>Getting started, battle rules, Academy upgrades and help when something goes wrong.</p><a class="action" href="support.html">Get help</a></section>
-      <section class="card"><h2>Privacy</h2><p>How local saves, support emails, platform diagnostics and this website are handled.</p><a class="action" href="privacy-policy.html">Read the policy</a></section>
-    </div>
-    <aside class="note"><h2>A problem with a save?</h2><p>Keep the app installed. If a save error appears, use <strong>Retry save</strong>. Uninstalling or choosing <strong>Delete all data</strong> can remove your progress. <a href="support.html#save-help">Read the recovery guidance.</a></p></aside>
-  </main>
-  <footer><p>© 2026 James Morley · Little Banner</p><div class="footer-links"><a href="support.html">Support</a><a href="privacy-policy.html">Privacy policy</a></div></footer>
+<a href="#main" class="skip">Skip to the game</a>
+<header class="wrap">
+<a class="brand" href="./"><img src="app-icon.svg" width="42" height="42" alt="">Little Banner</a>
+<nav aria-label="Main"><a href="#screens">Gameplay</a><a href="support.html">Support</a><a href="#press">Press</a><a class="download" href="#play">Get the game</a></nav>
+</header>
+<main id="main">
+<div class="art"><div class="scene">
+<img src="media/banner.webp" width="1796" height="876" alt="Teal and coral soldiers face each other across a field beneath a hilltop castle." fetchpriority="high">
+<h1><span>Little</span> Banner</h1>
+</div></div>
+<section class="wrap" id="play">
+<h2>A little army. A clever plan.</h2>
+<p>Lead a toy army through 25 missions of turn-based strategy. Play offline for free, with no adverts, accounts or in-app purchases.</p>
+<div class="stores">
+<a href="https://apps.apple.com/gb/app/little-banner/id6813875160"><small>Get it for iPhone</small>App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.jamorley.littlebanner&amp;referrer=utm_source%3Dlittle_banner_site%26utm_medium%3Dreferral%26utm_campaign%3Dlaunch"><small>Get it for Android</small>Google Play</a>
 </div>
+<a class="watch" href="#trailer">Watch 15 seconds of gameplay</a>
+</section>
+<section class="dark block" id="trailer" aria-label="Gameplay trailer">
+<div class="wrap split">
+<div>
+<p class="eyebrow">Your first decision</p>
+<h2>Can you afford to take the bridge?</h2>
+<p>Two Privates cost four gold a turn. Combine them into a Veteran and you can beat the guard. Now you owe six gold a turn. Would you cross or build a mill first?</p>
+<details><summary>What does the mill do?</summary><p>A mill adds three gold a turn. Keep it connected to your territory so its income can pay your soldiers. If you run short, they’ll leave.</p></details>
+</div>
+<div><video controls playsinline preload="none" aria-label="Little Banner gameplay with music and on-screen instructions" poster="media/poster.jpg" width="1920" height="1080">
+<source src="media/trailer.mp4" type="video/mp4">
+<track kind="captions" src="media/trailer.vtt" srclang="en" label="English">
+<a href="media/trailer.mp4">Download the gameplay video</a>
+</video>
+<details><summary>Read the trailer description</summary><p>Two Privates merge into a Veteran and break through a guard. A mill earns gold, a new soldier joins the army and the rival Hall falls. A toad is wearing the crown. The view opens onto the campaign map.</p></details></div>
+</div>
+</section>
+<section class="wrap block" id="screens">
+<p class="eyebrow">Inside the game</p>
+<h2>From a single hex to a whole island</h2>
+<div class="gallery">
+<figure><a href="media/campaign.webp" aria-label="Open the full campaign map screenshot"><img loading="lazy" src="media/campaign.webp" width="720" height="1280" alt="A winding road connects numbered missions in The Scattered Banners."></a><figcaption><strong>Find the king</strong>A toad wears the crown. Follow the trail across five regions to find out why.</figcaption></figure>
+<figure><a href="media/merge.webp" aria-label="Open the full soldier screenshot"><img loading="lazy" src="media/merge.webp" width="720" height="1280" alt="Two teal soldiers stand on separate hexes near a coral guard."></a><figcaption><strong>Choose your force</strong>Combine troops to break a defence or keep them apart to guard two borders.</figcaption></figure>
+<figure><a href="media/bridge.webp" aria-label="Open the full bridge screenshot"><img loading="lazy" src="media/bridge.webp" width="720" height="1280" alt="Two islands are joined by a narrow defended crossing."></a><figcaption><strong>Cut the supply line</strong>Each territory keeps its own gold. Split a rival’s land to cut troops off from their mills.</figcaption></figure>
+<figure><a href="media/island.webp" aria-label="Open the full island screenshot"><img loading="lazy" src="media/island.webp" width="720" height="1280" alt="Four coloured armies occupy one island on a hexagonal grid."></a><figcaption><strong>Pick your battle</strong>Jump into Quick Battle or choose from 14 custom maps with up to three computer rivals.</figcaption></figure>
+</div>
+</section>
+<div class="wrap extra">
+<section><h2>Pick up where you left off</h2><p>Every move saves on your device. If a save fails, keep the game installed and choose <strong>Retry save</strong> to protect your progress.</p><a href="support.html">How to play and get help</a></section>
+<section id="press"><h2>Press kit</h2><p>Get four full-size screenshots, the game icon, a fact sheet and the widescreen trailer with English subtitles.</p><a href="media/Little_Banner_Press_Kit.zip" download>Download press kit (ZIP, 11 MB)</a></section>
+</div>
+</main>
+<div class="dark"><footer class="wrap">
+<span>© 2026 James Morley</span>
+<div class="links"><a href="#play">Play for free</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></div>
+</footer></div>
 </body>
 </html>
