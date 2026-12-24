@@ -58,8 +58,46 @@ h2{font:900 clamp(2rem,4.3vw,3.5rem)/1.04 var(--book);letter-spacing:-.045em;tex
 .stores a{background:var(--pine);color:var(--cream);display:flex;flex-direction:column;justify-content:center;min-width:min(12.8rem,100%);padding:.65rem 1.15rem .8rem;border-radius:.8rem;text-align:center;text-decoration:none;font-weight:750;font-size:1.27rem;line-height:1.25;box-shadow:inset 0 0 0 2px var(--pine),inset 0 0 0 3px #ffffff4a,0 4px 0 #ac7227}
 .stores small{font-weight:550;font-size:.81rem;color:var(--gold)}
 .stores a:hover{background:var(--teal)}
-.watch{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.55rem;font-weight:700;font-size:.96rem;color:var(--teal)}
-.watch:before{content:"";display:block;border-block:.38rem solid transparent;border-left:.6rem solid}
+
+/* The Toll Bridge, a two-question puzzle. No game save or network connection needed. */
+.play-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12rem 1.75rem;margin:1.25rem auto 0}
+.play-links a{display:inline-flex;align-items:center;gap:.48rem;color:var(--teal);font-size:.96rem;font-weight:720;min-height:2.75rem}
+.play-links a:hover{color:var(--coral)}
+.play-links svg{width:1.07em;height:1.07em;flex-shrink:0}
+#challenge,#trailer{min-width:0;scroll-margin-top:1.7rem}
+#challenge .eyebrow{margin:0 0 .7rem}
+#challenge h2{font-size:clamp(1.95rem,3.45vw,2.85rem)}
+#challenge h2:focus{outline:0;box-shadow:none}
+#challenge [hidden]{display:none!important}
+#challenge .scenelet{width:100%;max-width:29rem;display:block;margin:1.15rem 0 .8rem;border-radius:.85rem;box-shadow:0 3px 0 #061f20;outline:2px solid #ffffff7a;outline-offset:-2px}
+#challenge .captured,#challenge[data-crossed] .guarded{display:none}
+#challenge[data-crossed] .captured{display:inline}
+#challenge .riddle{margin:1rem 0;font-size:1rem;line-height:1.5;max-width:47ch}
+#challenge .budget{margin:1.15rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:var(--pine);background:var(--cream);border-radius:.85rem;padding:1rem 0;text-align:center;box-shadow:0 3px 0 #061f20}
+.budget div{display:flex;overflow-wrap:anywhere;justify-content:center;gap:.45rem;flex-direction:column-reverse;font-weight:650;font-size:.895rem}
+.budget div+div{border-left:1px solid var(--line)}
+.budget dd{margin:0;font:900 2.15rem/1 var(--book)}
+.budget div:nth-child(2) dd{color:var(--teal)}
+.budget div:last-child dd{color:var(--coral)}
+.choices{display:flex;gap:.75rem;flex-wrap:wrap;align-items:stretch;margin-top:1.12rem}
+.choices :is(button,a){display:flex;min-width:0;overflow-wrap:anywhere;align-items:center;justify-content:center;flex:1 1 9.2rem;border:1px solid var(--gold);padding:.76rem .7rem;min-height:3.08rem;border-radius:.65rem;background:transparent;color:var(--gold);font:750 .975rem/1.3 system-ui,-apple-system,sans-serif;cursor:pointer;text-align:center;text-decoration:none;touch-action:manipulation}
+.choices .primary{color:var(--pine);background:var(--gold);box-shadow:0 3px 0 #9b681e}
+.choices :is(button,a):hover{color:var(--pine);background:var(--cream);border-color:var(--cream)}
+.choices :is(button,a):focus-visible{outline:3px solid white;outline-offset:4px}
+#trailer .eyebrow{margin-bottom:.85rem}
+@media(max-width:780px){
+.dark .split{gap:2.45rem}
+#challenge .scenelet,#challenge .riddle{max-width:none}
+}
+@media(max-width:380px){
+.choices :is(button,a){flex-basis:7.5rem;font-size:.93rem;padding-inline:.36rem}
+.budget div{font-size:.78rem}
+}
+@media(forced-colors:active){
+.choices :is(button,a){border-color:ButtonText;color:ButtonText}
+.choices :is(button,a):focus-visible{outline:3px solid Highlight}
+}
+
 .block{padding:clamp(2.75rem,6vw,5.5rem) 0}
 .eyebrow{font-size:.79rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;margin-bottom:1rem;color:var(--coral)}
 .dark{background:var(--pine);color:var(--cream)}
@@ -123,18 +161,82 @@ figcaption strong{font-size:1.12rem}
 <a href="https://apps.apple.com/app/id6813875160"><small>Get it for iPhone</small>App Store</a>
 <a href="https://play.google.com/store/apps/details?id=com.jamorley.littlebanner&amp;referrer=utm_source%3Dlittle_banner_site%26utm_medium%3Dreferral%26utm_campaign%3Dlaunch"><small>Get it for Android</small>Google Play</a>
 </div>
-<a class="watch" href="#trailer">Watch 15 seconds of gameplay</a>
+<div class="play-links">
+<a href="#challenge"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V2m0 1h14l-4 4 4 4H3" fill="#ffd171"/></svg>Try the bridge puzzle</a>
+<a class="watch" href="#trailer"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2 18 10 5 18Z"/></svg>Watch 15 seconds of gameplay</a>
+</div>
 <small class="availability">The game is in English. Availability varies by country.</small>
 </section>
-<section class="dark block" id="trailer" aria-label="Gameplay trailer">
+<section class="dark block" aria-label="Bridge puzzle and gameplay trailer">
 <div class="wrap split">
-<div>
-<p class="eyebrow">Your first decision</p>
-<h2>Can you afford to take the bridge?</h2>
-<p>Two Privates cost four gold a turn. Combine them into a Veteran and you can beat the guard. Now you owe six gold a turn. Would you cross or build a mill first?</p>
-<details><summary>What does the mill do?</summary><p>A mill adds three gold a turn. Keep it connected to your territory so its income can pay your soldiers. If you run short, they’ll leave.</p></details>
+<section id="challenge" aria-labelledby="puzzle-title">
+<p class="eyebrow" id="round">The Toll Bridge · 1 of 2</p>
+<h2 id="puzzle-title" tabindex="-1" aria-describedby="riddle">How will you cross?</h2>
+<svg class="scenelet" viewBox="0 0 400 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="lb-private" viewBox="0 0 256 256"><ellipse cx="131" cy="219" rx="64" ry="15" fill="#1f2427" opacity=".2"/><ellipse cx="128" cy="214" rx="60" ry="15" fill="#dcc792" stroke="#ab8d54" stroke-width="3"/><path d="M92 209q20 -5 40 -2" fill="none" stroke="#efe0b4" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="174" cy="216" r="6" fill="#1f2427"/><path d="M108 182 105 204 123 204 125 184Z" fill="#4c4f4d" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M133 184 135 204 153 204 150 182Z" fill="#4c4f4d" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M100 201h25q2 0 2 3v6h-29q-1 -9 2 -9Z" fill="#3e2c1f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M132 201h25q3 0 3 9h-29v-6q0 -3 1 -3Z" fill="#3e2c1f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M103 204h10M136 204h10" stroke="#7a5a40" stroke-width="2.5" stroke-linecap="round"/><path d="M99 128 Q128 118 157 128 L166 184 Q128 197 90 184Z" fill="#147d79" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M142 124 Q151 126 157 128 L166 184 Q156 189 146 191 Q150 160 142 124Z" fill="#005753" opacity=".55"/><path d="M105 136 Q110 160 104 178" fill="none" stroke="#3ca5a1" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M92 181 Q128 193 164 181" fill="none" stroke="#005753" stroke-width="5"/><path d="M95 163 Q128 173 161 163" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/><path d="M95 163 Q128 173 161 163" fill="none" stroke="#6b4426" stroke-width="7"/><rect x="120" y="161" width="16" height="12" rx="2" fill="#f0bd4f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><path d="M126 165h5" stroke="#b98528" stroke-width="2.5"/><circle cx="128" cy="144" r="8" fill="#fff6e2" stroke="#1f2427" stroke-width="2.5" stroke-linejoin="round"/><path d="M103 134 Q92 150 89 168" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="19"/><path d="M103 134 Q92 150 89 168" fill="none" stroke="#006965" stroke-width="11"/><path d="M153 134 Q166 142 172 154" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="19"/><path d="M153 134 Q166 142 172 154" fill="none" stroke="#006965" stroke-width="11"/><g transform="rotate(0 172 158)"><path d="M176 40 176 206" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="12"/><path d="M176 40 176 206" stroke="#8a5a2e" stroke-width="6" stroke-linecap="round"/><path d="M176 14 186 40 176 50 166 40Z" fill="#cfd4d2" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M176 20 176 44" stroke="#ffffff" stroke-width="2.5" opacity=".8"/><path d="M168 52h16" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><circle cx="172" cy="158" r="9" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="89" cy="172" r="9" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="97" cy="102" r="8" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="159" cy="102" r="8" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><ellipse cx="128" cy="100" rx="31" ry="30" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M150 84 Q160 102 148 122 Q156 102 150 84Z" fill="#dfae80" opacity=".6"/><ellipse cx="111" cy="110" rx="6" ry="3.5" fill="#ea9a82" opacity=".6"/><ellipse cx="146" cy="110" rx="6" ry="3.5" fill="#ea9a82" opacity=".6"/><ellipse cx="117" cy="101" rx="4.2" ry="5.5" fill="#1f2427"/><ellipse cx="139" cy="101" rx="4.2" ry="5.5" fill="#1f2427"/><circle cx="118.5" cy="99" r="1.6" fill="#ffffff"/><circle cx="140.5" cy="99" r="1.6" fill="#ffffff"/><path d="M111 94 121 92M135 92 145 94" stroke="#5a3a24" stroke-width="3" stroke-linecap="round"/><path d="M121 112 Q128 118 136 112" fill="none" stroke="#8d4f3c" stroke-width="3" stroke-linecap="round"/><path d="M127 104 Q130 108 127 109" fill="none" stroke="#dfae80" stroke-width="2.5" stroke-linecap="round"/><path d="M92 86 Q90 48 128 46 Q166 48 164 86Z" fill="#147d79" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M104 76 Q106 58 126 54" fill="none" stroke="#3ca5a1" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M150 58 Q162 70 160 84" fill="none" stroke="#005753" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M86 85 Q128 94 170 85" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/><path d="M86 85 Q128 94 170 85" fill="none" stroke="#cfd4d2" stroke-width="6.5" stroke-linecap="round"/><circle cx="100" cy="86" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/><circle cx="128" cy="89" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/><circle cx="156" cy="86" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/></symbol>
+<symbol id="lb-guard" viewBox="0 0 256 256"><ellipse cx="131" cy="219" rx="64" ry="15" fill="#1f2427" opacity=".2"/><ellipse cx="128" cy="214" rx="60" ry="15" fill="#dcc792" stroke="#ab8d54" stroke-width="3"/><path d="M92 209q20 -5 40 -2" fill="none" stroke="#efe0b4" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M174 210 180 216 174 222 168 216Z" fill="#1f2427"/><path d="M108 182 105 204 123 204 125 184Z" fill="#4c4f4d" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M133 184 135 204 153 204 150 182Z" fill="#4c4f4d" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M100 201h25q2 0 2 3v6h-29q-1 -9 2 -9Z" fill="#3e2c1f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M132 201h25q3 0 3 9h-29v-6q0 -3 1 -3Z" fill="#3e2c1f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M103 204h10M136 204h10" stroke="#7a5a40" stroke-width="2.5" stroke-linecap="round"/><path d="M99 128 Q128 118 157 128 L166 184 Q128 197 90 184Z" fill="#ba5943" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M142 124 Q151 126 157 128 L166 184 Q156 189 146 191 Q150 160 142 124Z" fill="#94331d" opacity=".55"/><path d="M105 136 Q110 160 104 178" fill="none" stroke="#e2816b" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M92 181 Q128 193 164 181" fill="none" stroke="#94331d" stroke-width="5"/><path d="M95 163 Q128 173 161 163" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/><path d="M95 163 Q128 173 161 163" fill="none" stroke="#6b4426" stroke-width="7"/><rect x="120" y="161" width="16" height="12" rx="2" fill="#f0bd4f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><path d="M126 165h5" stroke="#b98528" stroke-width="2.5"/><path d="M128 136 136 144 128 152 120 144Z" fill="#fff6e2" stroke="#1f2427" stroke-width="2.5" stroke-linejoin="round"/><path d="M103 134 Q92 150 89 168" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="19"/><path d="M103 134 Q92 150 89 168" fill="none" stroke="#a6452f" stroke-width="11"/><path d="M153 134 Q166 142 172 154" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="19"/><path d="M153 134 Q166 142 172 154" fill="none" stroke="#a6452f" stroke-width="11"/><g transform="rotate(0 172 158)"><path d="M176 40 176 206" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="12"/><path d="M176 40 176 206" stroke="#8a5a2e" stroke-width="6" stroke-linecap="round"/><path d="M176 14 186 40 176 50 166 40Z" fill="#cfd4d2" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M176 20 176 44" stroke="#ffffff" stroke-width="2.5" opacity=".8"/><path d="M168 52h16" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><circle cx="172" cy="158" r="9" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="89" cy="172" r="9" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="97" cy="102" r="8" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="159" cy="102" r="8" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><ellipse cx="128" cy="100" rx="31" ry="30" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M150 84 Q160 102 148 122 Q156 102 150 84Z" fill="#dfae80" opacity=".6"/><ellipse cx="111" cy="110" rx="6" ry="3.5" fill="#ea9a82" opacity=".6"/><ellipse cx="146" cy="110" rx="6" ry="3.5" fill="#ea9a82" opacity=".6"/><ellipse cx="117" cy="101" rx="4.2" ry="5.5" fill="#1f2427"/><ellipse cx="139" cy="101" rx="4.2" ry="5.5" fill="#1f2427"/><circle cx="118.5" cy="99" r="1.6" fill="#ffffff"/><circle cx="140.5" cy="99" r="1.6" fill="#ffffff"/><path d="M111 94 121 92M135 92 145 94" stroke="#5a3a24" stroke-width="3" stroke-linecap="round"/><path d="M121 112 Q128 118 136 112" fill="none" stroke="#8d4f3c" stroke-width="3" stroke-linecap="round"/><path d="M127 104 Q130 108 127 109" fill="none" stroke="#dfae80" stroke-width="2.5" stroke-linecap="round"/><path d="M92 86 Q90 48 128 46 Q166 48 164 86Z" fill="#ba5943" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M104 76 Q106 58 126 54" fill="none" stroke="#e2816b" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M150 58 Q162 70 160 84" fill="none" stroke="#94331d" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M86 85 Q128 94 170 85" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/><path d="M86 85 Q128 94 170 85" fill="none" stroke="#cfd4d2" stroke-width="6.5" stroke-linecap="round"/><circle cx="100" cy="86" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/><circle cx="128" cy="89" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/><circle cx="156" cy="86" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/></symbol>
+<symbol id="lb-veteran" viewBox="0 0 256 256"><ellipse cx="131" cy="219" rx="64" ry="15" fill="#1f2427" opacity=".2"/><ellipse cx="128" cy="214" rx="60" ry="15" fill="#dcc792" stroke="#ab8d54" stroke-width="3"/><path d="M92 209q20 -5 40 -2" fill="none" stroke="#efe0b4" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="174" cy="216" r="6" fill="#1f2427"/><path d="M108 182 105 204 123 204 125 184Z" fill="#4c4f4d" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M133 184 135 204 153 204 150 182Z" fill="#4c4f4d" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M100 201h25q2 0 2 3v6h-29q-1 -9 2 -9Z" fill="#3e2c1f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M132 201h25q3 0 3 9h-29v-6q0 -3 1 -3Z" fill="#3e2c1f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M103 204h10M136 204h10" stroke="#7a5a40" stroke-width="2.5" stroke-linecap="round"/><path d="M99 128 Q128 118 157 128 L166 184 Q128 197 90 184Z" fill="#147d79" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M142 124 Q151 126 157 128 L166 184 Q156 189 146 191 Q150 160 142 124Z" fill="#005753" opacity=".55"/><path d="M105 136 Q110 160 104 178" fill="none" stroke="#3ca5a1" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M92 181 Q128 193 164 181" fill="none" stroke="#005753" stroke-width="5"/><path d="M95 163 Q128 173 161 163" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/><path d="M95 163 Q128 173 161 163" fill="none" stroke="#6b4426" stroke-width="7"/><rect x="120" y="161" width="16" height="12" rx="2" fill="#f0bd4f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><path d="M126 165h5" stroke="#b98528" stroke-width="2.5"/><circle cx="128" cy="144" r="8" fill="#fff6e2" stroke="#1f2427" stroke-width="2.5" stroke-linejoin="round"/><path d="M103 134 Q92 150 89 168" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="19"/><path d="M103 134 Q92 150 89 168" fill="none" stroke="#006965" stroke-width="11"/><path d="M153 134 Q166 142 172 154" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="19"/><path d="M153 134 Q166 142 172 154" fill="none" stroke="#006965" stroke-width="11"/><g transform="rotate(0 172 158)"><path d="M172 158 184 64 192 70 180 160Z" fill="#cfd4d2" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M180 152 187 72" stroke="#ffffff" stroke-width="2.5" opacity=".8"/><path d="M160 160 192 166" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="10"/><path d="M160 160 192 166" stroke="#f0bd4f" stroke-width="5" stroke-linecap="round"/></g><circle cx="88" cy="166" r="27" fill="#147d79" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><circle cx="88" cy="166" r="21" fill="none" stroke="#cfd4d2" stroke-width="5"/><path d="M74 154 Q82 146 94 147" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55" stroke-linecap="round"/><circle cx="88" cy="166" r="8" fill="#fff6e2" stroke="#1f2427" stroke-width="2.5" stroke-linejoin="round"/><circle cx="88" cy="166" r="3.5" fill="#f0bd4f" stroke="#1f2427" stroke-width="1.5"/><circle cx="172" cy="158" r="9" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="97" cy="102" r="8" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="159" cy="102" r="8" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><ellipse cx="128" cy="100" rx="31" ry="30" fill="#f4d2a8" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M150 84 Q160 102 148 122 Q156 102 150 84Z" fill="#dfae80" opacity=".6"/><ellipse cx="111" cy="110" rx="6" ry="3.5" fill="#ea9a82" opacity=".6"/><ellipse cx="146" cy="110" rx="6" ry="3.5" fill="#ea9a82" opacity=".6"/><ellipse cx="117" cy="101" rx="4.2" ry="5.5" fill="#1f2427"/><ellipse cx="139" cy="101" rx="4.2" ry="5.5" fill="#1f2427"/><circle cx="118.5" cy="99" r="1.6" fill="#ffffff"/><circle cx="140.5" cy="99" r="1.6" fill="#ffffff"/><path d="M111 94 121 92M135 92 145 94" stroke="#5a3a24" stroke-width="3" stroke-linecap="round"/><path d="M121 112 Q128 118 136 112" fill="none" stroke="#8d4f3c" stroke-width="3" stroke-linecap="round"/><path d="M127 104 Q130 108 127 109" fill="none" stroke="#dfae80" stroke-width="2.5" stroke-linecap="round"/><path d="M92 86 Q90 48 128 46 Q166 48 164 86Z" fill="#147d79" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M104 76 Q106 58 126 54" fill="none" stroke="#3ca5a1" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M150 58 Q162 70 160 84" fill="none" stroke="#005753" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M86 85 Q128 94 170 85" fill="none" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/><path d="M86 85 Q128 94 170 85" fill="none" stroke="#cfd4d2" stroke-width="6.5" stroke-linecap="round"/><circle cx="100" cy="86" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/><circle cx="128" cy="89" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/><circle cx="156" cy="86" r="2.6" fill="#ffffff" stroke="#9aa3a3" stroke-width="1"/><path d="M128 48 Q124 24 142 20 Q140 36 134 48Z" fill="#e8743f" stroke="#1f2427" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/></symbol>
+<pattern id="lb-waves" width="55" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+<path d="M10 10q5-5 11 0t11 0" fill="none" stroke="#c2e9ff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+</pattern>
+<pattern id="lb-planks" width="14" height="55" patternUnits="userSpaceOnUse">
+<rect width="14" height="55" fill="#dfad68" stroke="#694323" stroke-width="1.5"/>
+<path d="M5 16v12m4 4v13" stroke="#c28a46" stroke-width="2" stroke-linecap="round"/>
+</pattern>
+<g id="lb-tuft"><path d="m0 0 -4 -6 5 4 2 -8 1 8 5 -3 -5 6z" fill="#568039"/></g>
+</defs>
+<rect width="400" height="126" fill="#5299bf"/>
+<rect width="400" height="126" fill="url(#lb-waves)"/>
+<g stroke="#aad8e7" stroke-width="9" stroke-linejoin="round">
+<path fill="#81bb8a" d="M-6 -8H135L164 20 147 60 167 91 144 133H-6Z"/>
+<path fill="#cbcd78" d="M406 -6H292L264 26 279 53 260 91 286 134H406Z"/>
+</g>
+<path fill="#fffacd" opacity=".25" d="M0 8 60 0 89 19 60 46 0 31ZM290 120 359 91 400 104 400 126Z"/>
+<path fill="none" stroke="#d4b071" stroke-width="26" d="M-8 89q89-24 140-9m144 0q64-12 132 5"/>
+<use href="#lb-tuft" x="17" y="42"/><use href="#lb-tuft" x="135" y="27"/><use href="#lb-tuft" x="369" y="60"/><use href="#lb-tuft" x="306" y="113"/><use href="#lb-tuft" x="26" y="114"/>
+<g stroke="#553a27" stroke-width="2.5" stroke-linejoin="round">
+<rect x="127" y="59" width="169" height="43" rx="3" fill="#906238"/>
+<rect x="127" y="56" width="169" height="40" rx="3" fill="url(#lb-planks)"/>
+<path d="M128 48q82 13 165 0" fill="none"/>
+<path d="M127 70V44h8v26m151 0V44h8v26" fill="#996237"/>
+</g>
+<g class="guarded">
+<use href="#lb-private" x="2" y="3" width="96" height="96"/>
+<use href="#lb-private" x="39" y="18" width="103" height="103"/>
+<use href="#lb-guard" x="162" y="0" width="102" height="102"/>
+</g>
+<g class="captured">
+<path d="M143 83V12" stroke="#4a3522" stroke-width="4" stroke-linecap="round"/>
+<path d="M144 14h37l-8 12 8 11h-37z" fill="#007570" stroke="#103c39" stroke-width="2"/>
+<circle cx="158" cy="25" r="5" fill="#ffde8e"/>
+<use href="#lb-veteran" x="158" y="0" width="107" height="107"/>
+</g>
+<g stroke="#553a27" stroke-width="2.5" stroke-linejoin="round">
+<path d="M130 87q82 13 160 0" fill="none"/>
+<path d="M126 104V83h9v21zm160 0V83h9v21z" fill="#b78046"/>
+</g>
+<path d="M349 68V15" stroke="#624327" stroke-width="4" stroke-linecap="round"/>
+<path d="M350 16h31l-5 9 5 10h-31z" stroke="#624327" fill="#f4c155" stroke-width="2"/>
+<path d="m358 25 6-6 6 6-6 6Z" fill="#8d341c"/>
+</svg>
+<dl class="budget" hidden aria-label="Example budget in gold">
+<div><dt>Saved</dt><dd>1</dd></div>
+<div><dt>Income</dt><dd>+5</dd></div>
+<div><dt>Upkeep</dt><dd>−6</dd></div>
+</dl>
+<p class="riddle" id="riddle">Your two Privates each have strength 1. So does the guard on the bridge. You need to beat the guard this turn.</p>
+<div class="choices" hidden>
+<button type="button" id="left-choice">Send one Private</button>
+<button type="button" id="right-choice">Merge the pair</button>
+<a class="primary" href="#play" hidden>Play for free</a>
 </div>
-<div><video controls playsinline preload="none" aria-label="Little Banner gameplay with music and on-screen instructions" poster="media/poster.jpg" width="1920" height="1080">
+<noscript>
+<details><summary>Send one Private or merge the pair?</summary><p>The guard wins a tie. Merge the Privates to make a strength 2 Veteran, then take the bridge. Upkeep rises from 4 to 6 gold a turn.</p></details>
+<details><summary>Will 1 gold saved and 5 income cover 6 upkeep?</summary><p>Yes. The Veteran stays with exactly zero gold left. If the territory falls short at payday, every soldier there leaves.</p></details>
+</noscript>
+</section>
+<div id="trailer"><p class="eyebrow">Watch the gameplay</p><video controls playsinline preload="none" aria-label="Little Banner gameplay with music and on-screen instructions" poster="media/poster.jpg" width="1920" height="1080">
 <source src="media/trailer.mp4" type="video/mp4">
 <track kind="captions" src="media/trailer.vtt" srclang="en" label="English">
 <a href="media/trailer.mp4">Download the gameplay video</a>
@@ -169,5 +271,73 @@ figcaption strong{font-size:1.12rem}
 <span>© 2026 James Morley</span>
 <div class="links"><a href="#play">Play for free</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></div>
 </footer></div>
+<script>
+(() => {
+  const puzzle = document.getElementById('challenge');
+  const title = puzzle.querySelector('h2');
+  const round = puzzle.querySelector('#round');
+  const explanation = puzzle.querySelector('.riddle');
+  const choices = puzzle.querySelector('.choices');
+  const [left, right] = choices.querySelectorAll('button');
+  const play = choices.querySelector('a');
+  const landscape = puzzle.querySelector('.scenelet');
+  const budget = puzzle.querySelector('.budget');
+  const start = {
+    title: title.textContent, text: explanation.textContent,
+    left: [left.textContent, 'tie'], right: [right.textContent, 'cross']
+  };
+  const steps = {
+    start,
+    tie: {
+      title: 'The guard holds.',
+      text: 'A tie favours the defender. Your Private is still ready. Combine the two Privates to make a stronger soldier.',
+      left: ['Try again', 'start'], right: ['Merge the pair', 'cross'], next: true
+    },
+    cross: {
+      title: 'The bridge is yours!',
+      text: 'Your new Veteran has strength 2 and can attack straight away. You beat the guard, but upkeep jumps from 4 to 6 gold a turn.',
+      left: ['Play again', 'start'], right: ['Try payday', 'payday'], next: true
+    },
+    payday: {
+      title: 'Will the Veteran stay?',
+      text: 'Imagine a new turn. Your Hall has 1 gold saved, earns 5 and owes 6 in upkeep. Can you pay the Veteran?',
+      left: ['Yes, just', 'paid'], right: ['No, one short', 'short']
+    },
+    paid: {title: 'Paid to the last coin!'},
+    short: {title: 'One coin saves you!'}
+  };
+  function show(name) {
+    const step = steps[name];
+    const final = name === 'paid' || name === 'short';
+    const payday = name === 'payday' || final;
+    round.textContent = payday ? 'Payday · 2 of 2' : 'The Toll Bridge · 1 of 2';
+    puzzle.toggleAttribute('data-crossed', name === 'cross');
+    landscape.toggleAttribute('hidden', payday);
+    budget.hidden = !payday;
+    title.textContent = step.title;
+    explanation.textContent = final
+      ? 'The Veteran stays. Your 1 gold plus 5 income covers all 6 in upkeep. Zero is safe. Fall even one coin short at payday and every soldier in that territory leaves.'
+      : step.text;
+    left.textContent = final ? 'Play again' : step.left[0];
+    left.onclick = () => show(final ? 'start' : step.left[1]);
+    right.hidden = final;
+    play.hidden = !final;
+    if (!final) {
+      right.textContent = step.right[0];
+      right.onclick = () => show(step.right[1]);
+      right.classList.toggle('primary', !!step.next);
+    }
+    title.focus({preventScroll:true});
+    const rect = puzzle.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      puzzle.scrollIntoView({block:'start'});
+    }
+  }
+  left.onclick = () => show('tie');
+  right.onclick = () => show('cross');
+  choices.hidden = false;
+})();
+</script>
 </body>
 </html>
+
