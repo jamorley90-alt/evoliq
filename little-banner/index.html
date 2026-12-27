@@ -116,6 +116,20 @@ figure img{border:2px solid var(--pine);border-radius:.9rem;box-shadow:0 5px 0 #
 figure a:hover img{outline:3px solid var(--gold)}
 figcaption{margin-top:1.1rem;font-size:.96rem;line-height:1.48}
 figcaption strong{display:block;font:700 1.22rem/1.25 var(--book);margin-bottom:.32rem}
+#clips{border-top:1px solid var(--line);scroll-margin-top:1rem}
+#clips .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.25rem);margin:1.8rem 0}
+#clips video{aspect-ratio:9/16;width:100%;object-fit:contain}
+#clips figure{scroll-margin-top:1.1rem}
+#clips figcaption{margin-top:.85rem}
+#clips summary{font-size:.95rem}
+#clips p.note{font-size:.9rem;max-width:68ch}
+#clips a{display:inline-block;font-weight:750;color:var(--teal);padding:.8rem 0}
+#clips a:hover{color:var(--coral)}
+@media(max-width:43rem){
+  #clips .reels{grid-template-columns:1fr;gap:1.2rem}
+  #clips figure{width:min(100%,20rem,38vh);margin:auto}
+  #clips h2,#clips .eyebrow{text-align:center}
+}
 .extra{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);padding:2.5rem 0;border-top:1px solid var(--line)}
 .extra h2{font-size:1.8rem;margin-bottom:.75rem}
 .extra a{display:inline-block;padding:.6rem 0;font-weight:730}
@@ -255,7 +269,8 @@ footer .links{flex-wrap:wrap}
 <track kind="captions" src="media/trailer.vtt" srclang="en" label="English">
 <a href="media/trailer.mp4">Download the gameplay video</a>
 </video>
-<details><summary>Read the trailer description</summary><p>Two Privates merge into a Veteran and break through a guard. A mill earns gold, a new soldier joins the army and the rival Hall falls. A toad is wearing the crown. The view opens onto the campaign map.</p></details></div>
+<details><summary>Read the trailer description</summary><p>Two Privates merge into a Veteran and break through a guard. A mill earns gold, a new soldier joins the army and the rival Hall falls. A toad is wearing the crown. The view opens onto the campaign map.</p></details>
+<a href="#clips">Watch three short gameplay clips</a></div>
 </div>
 </section>
 <section class="wrap block" id="screens">
@@ -267,6 +282,40 @@ footer .links{flex-wrap:wrap}
 <figure><a href="media/bridge.webp" aria-label="Open the full bridge screenshot"><img loading="lazy" src="media/bridge.webp" width="720" height="1280" alt="Two islands are joined by a narrow defended crossing."></a><figcaption><strong>Cut the supply line</strong>Each territory keeps its own gold. Split a rival’s land to cut troops off from their mills.</figcaption></figure>
 <figure><a href="media/island.webp" aria-label="Open the full island screenshot"><img loading="lazy" src="media/island.webp" width="720" height="1280" alt="Four coloured armies occupy one island on a hexagonal grid."></a><figcaption><strong>Pick your battle</strong>Jump into Quick Battle or choose from 14 custom maps with up to three computer rivals.</figcaption></figure>
 </div>
+</section>
+<section class="wrap block" id="clips" aria-labelledby="clips-title">
+<p class="eyebrow">Quick plays</p>
+<h2 id="clips-title">See a turn in action</h2>
+<div class="reels">
+<figure id="clip-tactics">
+<video controls playsinline preload="none" loading="lazy" width="540" height="960" aria-label="One gold short, 11.4 seconds. On-screen text and sound effects." poster="media/quick-tactics.webp">
+<source src="media/quick-tactics.mp4" type="video/mp4">
+<a href="media/quick-tactics.mp4">Watch One gold short</a>
+</video>
+<figcaption><strong>One gold short</strong>A mill costs 15 gold. You have 14. Would you wait a turn?</figcaption>
+<details><summary>Read what happens</summary><p>Waiting brings your treasury up to 18 gold, but Coral recruits a soldier and claims two more hexes.</p></details>
+<a href="#play">Get Little Banner free</a>
+</figure>
+<figure id="clip-noads">
+<video controls playsinline preload="none" loading="lazy" width="540" height="960" aria-label="No ad breaks, 10.2 seconds. On-screen text and sound effects." poster="media/quick-noads.webp">
+<source src="media/quick-noads.mp4" type="video/mp4">
+<a href="media/quick-noads.mp4">Watch No ad breaks</a>
+</video>
+<figcaption><strong>No ad breaks</strong>Recruit a soldier, end your turn and take the rival Hall.</figcaption>
+<details><summary>Read what happens</summary><p>A Private joins the army and claims land. On the next turn a Veteran takes the Hall. There are no adverts between turns or in-app purchases.</p></details>
+<a href="#play">Get Little Banner free</a>
+</figure>
+<figure id="clip-missions">
+<video controls playsinline preload="none" loading="lazy" width="540" height="960" aria-label="The missing king, 10.7 seconds. On-screen text and sound effects." poster="media/quick-missions.webp">
+<source src="media/quick-missions.mp4" type="video/mp4">
+<a href="media/quick-missions.mp4">Watch The missing king</a>
+</video>
+<figcaption><strong>The missing king</strong>Explore 25 missions, from the first island to the Academy.</figcaption>
+<details><summary>Read what happens</summary><p>The campaign map leads to a battle. Two Privates form a Veteran and break through a guard. Win missions to earn training points at the Banner Academy.</p></details>
+<a href="#play">Get Little Banner free</a>
+</figure>
+</div>
+<p class="note">We made these clips from Little Banner gameplay, edited for timing with captions and sound effects. We used AI to help develop the game and create its artwork.</p>
 </section>
 <div class="wrap extra">
 <section><h2>Pick up where you left off</h2><p>Take a turn on the train and finish the battle at home. Every move saves on your device. If a save fails, keep the game installed and choose <strong>Retry save</strong> to protect your progress.</p><a href="support.html">How to play and get help</a></section>
@@ -308,10 +357,16 @@ footer .links{flex-wrap:wrap}
     ['missions', ['badger_social', 'organic', 'lb_missions',
       'Merge two Privates. Build an army and capture islands across 25 offline missions. No adverts or in-app purchases.']]
   ]);
-  const route = routes.get(new URLSearchParams(location.search).get('from'));
+  const origin = new URLSearchParams(location.search).get('from');
+  const route = routes.get(origin);
   if (route) {
     const [source, medium, campaign, summary] = route;
     if (summary) document.getElementById('play-summary').textContent = summary;
+    if (source === 'badger_social') {
+      const link = document.querySelector('.watch');
+      link.href = '#clip-' + origin;
+      link.textContent = 'Watch this move';
+    }
     const android = stores.querySelector('a[href^="https://play.google.com/"]');
     const url = new URL(android.href);
     url.searchParams.set('referrer', new URLSearchParams({
