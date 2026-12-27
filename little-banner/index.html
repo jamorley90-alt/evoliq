@@ -167,7 +167,7 @@ footer .links{flex-wrap:wrap}
 </div></div>
 <section class="wrap" id="play">
 <h2>Get Little Banner free</h2>
-<p>Lead a toy army through 25 offline strategy missions. No adverts, accounts or in-app purchases.</p>
+<p id="play-summary">Lead a toy army through 25 missions of offline turn-based strategy. No adverts, accounts or in-app purchases.</p>
 <div class="stores">
 <a href="https://apps.apple.com/app/id6813875160"><small>Get it for iPhone</small>App Store</a>
 <a href="https://play.google.com/store/apps/details?id=com.jamorley.littlebanner&amp;referrer=utm_source%3Dlittle_banner_site%26utm_medium%3Dreferral%26utm_campaign%3Dlaunch"><small>Get it for Android</small>Google Play</a>
@@ -293,12 +293,30 @@ footer .links{flex-wrap:wrap}
   const explanation = puzzle.querySelector('.riddle');
   const choices = puzzle.querySelector('.choices');
   const [left, right] = choices.querySelectorAll('button');
-  // Pass only a fixed campaign label for the dedicated YouTube profile link.
+  // Keep both sets of buttons consistent. Only these fixed labels can reach Play.
   const stores = document.querySelector('#play .stores');
-  if (new URLSearchParams(location.search).get('from') === 'youtube') {
+  const routes = new Map([
+    ['youtube', ['youtube', 'profile', 'lb_yt_profile']],
+    ['hall', ['facebook', 'organic', 'lb_fb_hall',
+      'Hall or mill first? Capture land, earn gold and pay your army in 25 offline missions. No adverts or in-app purchases.']],
+    ['crown', ['facebook', 'organic', 'lb_fb_crown',
+      'A toad wears the crown. Where is the king? Find out in 25 offline strategy missions. No adverts or in-app purchases.']],
+    ['tactics', ['badger_social', 'organic', 'lb_tactics',
+      'One gold short of a mill. Would you wait a turn? Try 25 offline strategy missions with no adverts or in-app purchases.']],
+    ['noads', ['badger_social', 'organic', 'lb_noads',
+      'No adverts between turns. No in-app purchases. Play all 25 missions offline, with no account needed.']],
+    ['missions', ['badger_social', 'organic', 'lb_missions',
+      'Merge two Privates. Build an army and capture islands across 25 offline missions. No adverts or in-app purchases.']]
+  ]);
+  const route = routes.get(new URLSearchParams(location.search).get('from'));
+  if (route) {
+    const [source, medium, campaign, summary] = route;
+    if (summary) document.getElementById('play-summary').textContent = summary;
     const android = stores.querySelector('a[href^="https://play.google.com/"]');
     const url = new URL(android.href);
-    url.searchParams.set('referrer', 'utm_source=youtube&utm_medium=profile&utm_campaign=little_banner_launch');
+    url.searchParams.set('referrer', new URLSearchParams({
+      utm_source: source, utm_medium: medium, utm_campaign: campaign
+    }).toString());
     android.href = url.href;
   }
   const offer = puzzle.querySelector('.offer');
