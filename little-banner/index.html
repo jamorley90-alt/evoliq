@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6813875160">
 <title>Little Banner | Free offline strategy game for iPhone and Android</title>
 <meta name="description" content="Lead a toy army through 25 turn-based missions. Combine soldiers, capture islands and keep your troops paid. Play offline, free of adverts and in-app purchases.">
 <meta name="theme-color" content="#103c39">
@@ -130,8 +131,9 @@ h1{font-size:10vw}
 header{gap:.3rem;font-size:.83rem}
 .brand{gap:.1rem}
 .brand img{width:2rem}
-nav{gap:1rem}
-nav a:first-child,nav .download{display:none}
+nav a:first-child,nav a[href="#press"]{display:none}
+nav .download{display:inline-flex;align-items:center;min-height:44px;padding-inline:.68rem}
+nav{gap:.7rem}
 .stores{gap:.65rem}
 .stores a{min-width:0;flex:1;padding:.7rem .28rem .83rem;font-size:1.12rem}
 .stores small{font-size:.74rem}
@@ -140,7 +142,16 @@ figcaption{font-size:.91rem}
 figcaption strong{font-size:1.12rem}
 #play p{font-size:1rem}
 }
-@media(max-width:360px){.stores{flex-direction:column}.brand img{display:none}header{justify-content:center;gap:.82rem}}
+@media(max-width:400px){.brand img{display:none}}
+@media(max-width:360px){header{gap:.35rem}.brand{font-size:1rem}nav{gap:.55rem}.stores a{font-size:1rem}}
+@media(max-width:320px){header{justify-content:center}.stores{flex-direction:column}}
+footer .links{flex-wrap:wrap}
+#challenge .offer{margin-top:1.35rem;padding-top:1rem;border-top:1px solid #ffffff54;text-align:center}
+#challenge .offer p{font:700 1.25rem/1.25 var(--book);margin:0 0 .75rem}
+.offer .stores a{min-width:0;flex:1;padding:.6rem .2rem;font-size:1rem;background:var(--cream);color:var(--pine)}
+.offer .stores small{color:var(--teal);font-size:.72rem}
+.offer .stores a:hover{background:var(--gold)}
+.offer .stores a:hover small{color:var(--pine)}
 </style>
 </head>
 <body>
@@ -155,8 +166,8 @@ figcaption strong{font-size:1.12rem}
 <h1><span>Little</span> Banner</h1>
 </div></div>
 <section class="wrap" id="play">
-<h2>A little army. A clever plan.</h2>
-<p>Lead a toy army through 25 missions of turn-based strategy. Play offline for free, with no adverts, accounts or in-app purchases.</p>
+<h2>Get Little Banner free</h2>
+<p>Lead a toy army through 25 offline strategy missions. No adverts, accounts or in-app purchases.</p>
 <div class="stores">
 <a href="https://apps.apple.com/app/id6813875160"><small>Get it for iPhone</small>App Store</a>
 <a href="https://play.google.com/store/apps/details?id=com.jamorley.littlebanner&amp;referrer=utm_source%3Dlittle_banner_site%26utm_medium%3Dreferral%26utm_campaign%3Dlaunch"><small>Get it for Android</small>Google Play</a>
@@ -165,7 +176,7 @@ figcaption strong{font-size:1.12rem}
 <a href="#challenge"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V2m0 1h14l-4 4 4 4H3" fill="#ffd171"/></svg>Try the bridge puzzle</a>
 <a class="watch" href="#trailer"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2 18 10 5 18Z"/></svg>Watch 15 seconds of gameplay</a>
 </div>
-<small class="availability">The game is in English. Availability varies by country.</small>
+<small class="availability">The game is in English. If the store doesn’t open, search for “Little Banner” in your app store.</small>
 </section>
 <section class="dark block" aria-label="Bridge puzzle and gameplay trailer">
 <div class="wrap split">
@@ -229,11 +240,14 @@ figcaption strong{font-size:1.12rem}
 <div class="choices" hidden>
 <button type="button" id="left-choice">Send one Private</button>
 <button type="button" id="right-choice">Merge the pair</button>
-<a class="primary" href="#play" hidden>Play for free</a>
+</div>
+<div class="offer" hidden>
+<p>Play all 25 missions free</p>
 </div>
 <noscript>
 <details><summary>Send one Private or merge the pair?</summary><p>The guard wins a tie. Merge the Privates to make a strength 2 Veteran, then take the bridge. Upkeep rises from 4 to 6 gold a turn.</p></details>
 <details><summary>Will 1 gold saved and 5 income cover 6 upkeep?</summary><p>Yes. The Veteran stays with exactly zero gold left. If the territory falls short at payday, every soldier there leaves.</p></details>
+<p><a href="#play">Get Little Banner free on iPhone or Android</a></p>
 </noscript>
 </section>
 <div id="trailer"><p class="eyebrow">Watch the gameplay</p><video controls playsinline preload="none" aria-label="Little Banner gameplay with music and on-screen instructions" poster="media/poster.jpg" width="1920" height="1080">
@@ -269,7 +283,7 @@ figcaption strong{font-size:1.12rem}
 </main>
 <div class="dark"><footer class="wrap">
 <span>© 2026 James Morley</span>
-<div class="links"><a href="#play">Play for free</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></div>
+<div class="links"><a href="#play">Play for free</a><a href="support.html">Support</a><a href="#press">Press</a><a href="privacy-policy.html">Privacy</a></div>
 </footer></div>
 <script>
 (() => {
@@ -279,7 +293,16 @@ figcaption strong{font-size:1.12rem}
   const explanation = puzzle.querySelector('.riddle');
   const choices = puzzle.querySelector('.choices');
   const [left, right] = choices.querySelectorAll('button');
-  const play = choices.querySelector('a');
+  // Pass only a fixed campaign label for the dedicated YouTube profile link.
+  const stores = document.querySelector('#play .stores');
+  if (new URLSearchParams(location.search).get('from') === 'youtube') {
+    const android = stores.querySelector('a[href^="https://play.google.com/"]');
+    const url = new URL(android.href);
+    url.searchParams.set('referrer', 'utm_source=youtube&utm_medium=profile&utm_campaign=little_banner_launch');
+    android.href = url.href;
+  }
+  const offer = puzzle.querySelector('.offer');
+  offer.append(stores.cloneNode(true));
   const landscape = puzzle.querySelector('.scenelet');
   const budget = puzzle.querySelector('.budget');
   const start = {
@@ -321,7 +344,7 @@ figcaption strong{font-size:1.12rem}
     left.textContent = final ? 'Play again' : step.left[0];
     left.onclick = () => show(final ? 'start' : step.left[1]);
     right.hidden = final;
-    play.hidden = !final;
+    offer.hidden = !(final || name === 'cross');
     if (!final) {
       right.textContent = step.right[0];
       right.onclick = () => show(step.right[1]);
