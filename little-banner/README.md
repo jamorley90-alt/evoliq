@@ -14,8 +14,8 @@ system fonts and local media. The Google Play link has a static campaign referre
 The page sets no cookies and runs no visitor analytics.
 The icon comes from Little Banner's original project artwork.
 
-The owner approved reuse of the existing public support contact on 30 November
-2026: James Morley, jamorley90+evoliq@gmail.com. Use “Little Banner” in subjects.
+Use badgerintelligencesolutions@gmail.com for Little Banner support and privacy requests.
+Use “Little Banner” in subjects. Keep the developer credit as James Morley.
 
 Keep content aligned with the released game. Do not promise cloud sync, remote
 save recovery, unverified device performance, or inclusion of World Conquest.
