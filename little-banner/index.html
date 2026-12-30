@@ -166,6 +166,45 @@ footer .links{flex-wrap:wrap}
 .offer .stores small{color:var(--teal);font-size:.72rem}
 .offer .stores a:hover{background:var(--gold)}
 .offer .stores a:hover small{color:var(--pine)}
+/* A date stays attached to a shared puzzle even after the next UK midnight. */
+#daily[hidden],#daily [hidden],.play-links [hidden]{display:none!important}
+#daily{scroll-margin-top:.85rem;border-bottom:1px solid var(--line);padding:clamp(1.4rem,5vw,3.75rem) 0}
+#daily .duel{display:grid;gap:clamp(1.25rem,4vw,3.5rem);grid-template-columns:1fr 1.1fr;align-items:center}
+#daily .eyebrow{margin:0 0 .65rem}
+#daily h2{font-size:clamp(2rem,4vw,3.05rem)}
+#daily-rule{font-size:1rem;margin:.85rem 0 1rem;max-width:45ch}
+#daily .roster{background:var(--pine);color:var(--cream);border-radius:1rem;padding:1.25rem 1.1rem;text-align:center;min-width:0}
+#daily .troops{width:100%;max-height:10.25rem;display:block}
+#daily .ledger{display:flex;border-top:1px solid #ffffff55;margin:1rem 0 0;padding-top:1rem;font-size:.94rem}
+#daily .ledger div{flex:1}
+#daily .ledger div+div{border-left:1px solid #ffffff55}
+#daily dd{font:700 2rem/1.2 var(--book);margin:0;color:var(--gold)}
+#daily-army{font-weight:700;color:var(--gold)}
+#daily-options{display:flex;flex-wrap:wrap;gap:.7rem}
+#daily button{cursor:pointer;min-height:46px;padding:.62rem 1rem;border:2px solid var(--pine);background:var(--gold);color:var(--pine);border-radius:.55rem;font:inherit;font-size:1rem;font-weight:750;box-shadow:0 3px var(--pine)}
+#daily button:hover{background:white}
+#daily button:active{transform:translateY(2px);box-shadow:none}
+#daily-result{font-size:1rem;line-height:1.45;color:var(--coral);font-weight:650}
+#daily-result:not(:empty){margin:.9rem 0}
+#daily button#daily-share{background:var(--pine);color:var(--cream)}
+#daily button#daily-share:hover{color:var(--gold)}
+#daily .share-tools{margin-top:.9rem;font-size:.93rem}
+#daily-copy{font:inherit;width:100%;margin-top:.4rem;padding:.55rem;border:1px solid var(--teal);border-radius:.4rem}
+#daily .daily-footer{margin-top:1.45rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#daily .daily-footer p{font:700 1.34rem/1.2 var(--book)}
+#daily .daily-footer small{font:normal .92rem/1.5 system-ui,sans-serif;display:block;margin-top:.25rem}
+#daily-jump{display:inline-block;margin:.4rem 0;color:var(--teal)}
+@media(max-width:780px){
+  #daily .duel{grid-template-columns:1fr;gap:1rem}
+  #daily .roster{padding:.6rem .5rem}
+  #daily .troops{max-height:6.4rem}
+  #daily .ledger{padding-top:.5rem;margin-top:.5rem;font-size:.85rem}
+  #daily dd{font-size:1.55rem}
+  #daily .daily-footer{justify-content:center;text-align:center}
+  #daily .stores{width:100%}
+  #daily button{padding-inline:.68rem}
+  #daily-rule{margin:.6rem 0 .8rem}
+}
 </style>
 </head>
 <body>
@@ -187,6 +226,7 @@ footer .links{flex-wrap:wrap}
 <a href="https://play.google.com/store/apps/details?id=com.jamorley.littlebanner&amp;referrer=utm_source%3Dlittle_banner_site%26utm_medium%3Dreferral%26utm_campaign%3Dlaunch"><small>Get it for Android</small>Google Play</a>
 </div>
 <div class="play-links">
+<a href="#daily" hidden>Play today’s orders</a>
 <a href="#challenge"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V2m0 1h14l-4 4 4 4H3" fill="#ffd171"/></svg>Try the bridge puzzle</a>
 <a class="watch" href="#trailer"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2 18 10 5 18Z"/></svg>Watch 15 seconds of gameplay</a>
 </div>
@@ -273,6 +313,35 @@ footer .links{flex-wrap:wrap}
 <a href="#clips">Watch three short gameplay clips</a></div>
 </div>
 </section>
+<section class="wrap" id="daily" aria-labelledby="daily-title" hidden>
+<p class="eyebrow">Little Banner · Daily orders · <time id="daily-date"></time></p>
+<div class="duel">
+  <div class="roster">
+    <svg class="troops" viewBox="0 0 420 130" aria-hidden="true"></svg>
+    <p id="daily-army"></p>
+    <dl class="ledger" aria-label="Your territory in gold">
+      <div><dt>Saved</dt><dd id="daily-bank"></dd></div>
+      <div><dt>Income</dt><dd id="daily-income"></dd></div>
+      <div><dt>Wages</dt><dd id="daily-bill"></dd></div>
+    </dl>
+  </div>
+  <div>
+    <h2 id="daily-title"></h2>
+    <p id="daily-rule"></p>
+    <div id="daily-options" role="group" aria-labelledby="daily-title"></div>
+    <p id="daily-result" role="status" tabindex="-1"></p>
+    <button type="button" id="daily-share" hidden>Challenge a friend</button>
+    <div class="share-tools">
+      <p id="daily-status" role="status"></p>
+      <textarea id="daily-copy" rows="3" readonly hidden aria-label="Copy your score and the puzzle link"></textarea>
+      <a id="daily-jump" href="#daily" hidden>Try today’s orders</a>
+    </div>
+  </div>
+</div>
+<div class="daily-footer">
+  <p>Take command in all 25 missions<small>Free offline strategy. No adverts or in-app purchases.</small></p>
+</div>
+</section>
 <section class="wrap block" id="screens">
 <p class="eyebrow">Inside the game</p>
 <h2>From a single hex to a whole island</h2>
@@ -357,6 +426,14 @@ footer .links{flex-wrap:wrap}
     ['missions', ['badger_social', 'organic', 'lb_missions',
       'Merge two Privates. Build an army and capture islands across 25 offline missions. No adverts or in-app purchases.']]
   ]);
+  routes.set('instagram', ['instagram', 'organic', 'lb_ig_profile']);
+  routes.set('tiktok', ['tiktok', 'organic', 'lb_tt_profile']);
+  routes.set('facebook', ['facebook', 'organic', 'lb_fb_profile']);
+  routes.set('share', ['player', 'referral', 'lb_daily_share']);
+  for (let i = 1; i <= 24; i++) {
+    const code = 'c' + String(i).padStart(2, '0');
+    routes.set(code, ['creator', 'referral', 'lb_' + code]);
+  }
   const origin = new URLSearchParams(location.search).get('from');
   const route = routes.get(origin);
   if (route) {
@@ -372,6 +449,8 @@ footer .links{flex-wrap:wrap}
     url.searchParams.set('referrer', new URLSearchParams({
       utm_source: source, utm_medium: medium, utm_campaign: campaign
     }).toString());
+    url.searchParams.set('utm_source', source);
+    url.searchParams.set('utm_campaign', campaign);
     android.href = url.href;
   }
   const offer = puzzle.querySelector('.offer');
@@ -432,6 +511,142 @@ footer .links{flex-wrap:wrap}
   left.onclick = () => show('tie');
   right.onclick = () => show('cross');
   choices.hidden = false;
+})();
+
+// A self-contained illustrated decision. Scores stay on this page until the player chooses to share.
+(() => {
+  const byId = name => document.getElementById('daily-' + name);
+  const daily = document.getElementById('daily');
+  const today = new Intl.DateTimeFormat('en-GB', {
+    day:'2-digit', month:'2-digit', year:'numeric', timeZone:'Europe/London'
+  }).format(new Date()).split('/').reverse().join('-');
+  const requested = new URLSearchParams(location.search).get('day');
+  function playable(day) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day < '2026-12-30' || day > today) return false;
+    const stamp = Date.parse(day);
+    return Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0,10) === day;
+  }
+  const day = playable(requested) ? requested : today;
+  const ukDate = new Date(day);
+  const dateLabel = ukDate.toLocaleDateString('en-GB', {
+    day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
+  });
+  byId('date').dateTime = day;
+  byId('date').textContent = dateLabel;
+  if (day !== today) {
+    const next = new URL(location.pathname, location.origin);
+    next.searchParams.set('from', 'share');
+    next.hash = 'daily';
+    byId('jump').href = next.href;
+    byId('jump').hidden = false;
+  }
+
+  const index = Math.max(0, (ukDate.getTime() - Date.parse('2026-12-30')) / 86400000);
+  const round = Math.floor(index / 3);
+  // Rotate the decision and vary the army, reserves and margin independently.
+  const kind = index % 3;
+  const veterans = (round + kind) % 2;
+  const privates = kind === 0 ? 4 : 2 + (round + kind) % 3;
+  const wages = 2 * privates + 6 * veterans;
+  const level = (round + Math.floor(round / 5) + 1) % 3;
+  const spare = level * 2 + Math.floor(round / 2) % 2;
+  const income = kind === 2 ? wages - level - 1 : wages - (round + kind + 2) % 4;
+  const bank = kind === 2 ? (wages - income) * (1 + (round + 2) % 3) + round % (wages - income)
+                          : wages + spare - income;
+  const available = bank + income;
+  let title, rule, labels, answer, reveal;
+  if (kind === 0) {
+    title = 'How many pairs can you merge?';
+    rule = 'Two Privates cost 4 gold per turn. Merge them into a Veteran and that rises to 6. Merge as many pairs as you can and still pay everyone this turn.';
+    labels = ['None', 'One pair', 'Two pairs'];
+    answer = Math.min(2, Math.floor((available - wages) / 2));
+    reveal = 'You have ' + available + ' gold at payday. Each merge adds 2 to the wage bill. ' +
+      (answer === 0 ? 'Even one would cost ' + (wages + 2) + ' in total.' :
+        labels[answer] + (answer === 1 ? ' brings' : ' bring') + ' wages to ' + (wages + answer * 2) + '.');
+  } else if (kind === 1) {
+    title = 'Which loss can you survive?';
+    rule = 'Your opponent can cut your income. Pick the biggest drop you can take this turn. If you fall even one gold short, this territory loses its entire army.';
+    labels = ['No loss', '−2 gold', '−4 gold'];
+    answer = Math.min(2, Math.floor((available - wages) / 2));
+    reveal = 'Your ' + available + ' gold covers ' + wages + ' in wages with ' + (available - wages) +
+      ' left. ' + (answer === 0 ? 'Even a cut of 2 costs you the army.' : 'You can absorb a cut of ' + answer * 2 + ' gold.');
+  } else {
+    title = 'How long can you hold out?';
+    rule = 'The enemy has you surrounded. Income and wages stay the same. How many full paydays can the army survive? Finishing on zero is safe.';
+    labels = ['One', 'Two', 'Three'];
+    const deficit = wages - income;
+    answer = Math.floor(bank / deficit) - 1;
+    reveal = 'You lose ' + deficit + ' gold each turn. With ' + bank + ' saved, you can pay ' +
+      (answer + 1) + (answer === 0 ? ' time' : ' times') + ' before the army leaves.';
+  }
+  const count = privates + veterans;
+  const width = Math.min(130, 420 / count);
+  for (let i = 0; i < count; i++) {
+    const unit = document.createElementNS('http://www.w3.org/2000/svg','use');
+    unit.setAttribute('href', i < privates ? '#lb-private' : '#lb-veteran');
+    unit.setAttribute('x', (420 - count * width) / 2 + i * width);
+    unit.setAttribute('y', (130 - width) / 2);
+    unit.setAttribute('width', width);
+    unit.setAttribute('height', width);
+    daily.querySelector('.troops').append(unit);
+  }
+  byId('army').textContent = privates + ' Privates' + (veterans ? ' · 1 Veteran' : '');
+  byId('bank').textContent = bank;
+  byId('income').textContent = '+' + income;
+  byId('bill').textContent = '−' + wages;
+  byId('title').textContent = title;
+  byId('rule').textContent = rule;
+  const result = byId('result');
+  const share = byId('share');
+  const link = new URL(location.pathname, location.origin);
+  link.searchParams.set('from', 'share');
+  link.searchParams.set('day', day);
+  link.hash = 'daily';
+  let attempts = 0;
+  labels.forEach((label, i) => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.textContent = label;
+    option.onclick = () => {
+      attempts++;
+      if (i !== answer) {
+        result.textContent = label + ' — try again. ' + (kind === 2 ?
+          'Subtract income from wages to find the cost each turn.' : 'Add your savings to your income, then take away wages.');
+        option.hidden = true;
+        byId('options').querySelector('button:not([hidden])').focus({preventScroll:true});
+        return;
+      }
+      byId('options').hidden = true;
+      result.textContent = (attempts === 1 ? 'First try! ' : 'Solved in ' + attempts + ' tries. ') + reveal;
+      share.hidden = false;
+      result.focus({preventScroll:true});
+    };
+    byId('options').append(option);
+  });
+  share.onclick = async () => {
+    const message = 'Little Banner · ' + dateLabel + ' · I solved it ' +
+      (attempts === 1 ? 'first try!' : 'in ' + attempts + ' tries!') + ' ' + title;
+    const full = message + ' ' + link.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({title:'Little Banner', text:message, url:link.href});
+        return;
+      } catch (err) { if (err.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(full);
+      byId('status').textContent = 'Score and puzzle link copied. The answer stays secret.';
+    } catch {
+      const copy = byId('copy');
+      copy.value = full;
+      copy.hidden = false;
+      copy.select();
+      byId('status').textContent = 'Copy your score and the puzzle link below.';
+    }
+  };
+  daily.querySelector('.daily-footer').append(document.querySelector('#play .stores').cloneNode(true));
+  daily.hidden = false;
+  document.querySelector('.play-links a[href="#daily"]').hidden = false;
 })();
 </script>
 </body>
