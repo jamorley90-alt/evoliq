@@ -205,6 +205,47 @@ footer .links{flex-wrap:wrap}
   #daily button{padding-inline:.68rem}
   #daily-rule{margin:.6rem 0 .8rem}
 }
+
+/* A standalone three-decision challenge. No storage, trackers or remote assets. */
+#run-link[hidden],#crown-run[hidden],#crown-run [hidden]{display:none!important}
+#run-link{display:flex;align-items:center;justify-content:space-between;gap:.7rem;max-width:27rem;margin:1.05rem auto 0;padding:.67rem 1rem;background:#ffdf94;border:1px solid #e6b95c;border-radius:.9rem;box-shadow:0 3px #b38331;text-align:left;text-decoration:none;line-height:1.22;color:#103c39}
+#run-link:hover{background:#ffe9b7}
+#run-link svg{width:2.2rem;flex:none}
+#run-link strong{display:block;font-family:var(--book);font-size:1.32rem}
+#run-link small{font-weight:650;font-size:.82rem}
+#run-link b{font-size:1.5rem;line-height:1}
+#crown-run{scroll-margin-top:.5rem;margin:0 auto clamp(2rem,4vw,3.5rem);background:#0c3834;color:var(--cream);border:1px solid #082622;box-shadow:0 5px #061f20;border-radius:1.15rem;padding:clamp(.85rem,2.6vw,2rem);font-size:1rem;isolation:isolate}
+#crown-run .run-top{display:flex;align-items:center;gap:.6rem;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #fff2cb40;padding:0 0 .75rem;margin:0 0 1rem;font-size:.88rem;font-weight:700}
+#crown-run .run-top strong{display:flex;align-items:center;gap:.5rem;font:800 clamp(1.13rem,3vw,1.55rem)/1.1 var(--book);color:var(--gold)}
+#crown-run .run-top svg{width:1.85rem}
+#crown-run .run-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.45rem);align-items:center}
+#crown-run .run-stage{display:block;width:100%;height:auto;box-shadow:0 3px #062720;outline:2px solid #ffffff5c;outline-offset:-2px;border-radius:.85rem}
+#crown-run figcaption{color:#dcf4dd;font-size:.8rem;line-height:1.4;margin-top:.7rem}
+#crown-run h2{font-size:clamp(1.7rem,3.25vw,2.6rem);letter-spacing:-.028em}
+#crown-run h2:focus{outline:none;box-shadow:none}
+#run-copy{margin:.7rem 0 .95rem;line-height:1.45;text-wrap:pretty}
+#run-kicker{color:var(--gold);font-size:.76rem;text-transform:uppercase;font-weight:800;letter-spacing:.11em;margin-bottom:.42rem}
+#crown-run .run-buttons{display:flex;gap:.7rem;flex-wrap:wrap}
+#crown-run button{border:1px solid var(--gold);background:var(--gold);color:#0b3933;border-radius:.56rem;box-shadow:0 3px #956229;min-height:48px;padding:.68rem .6rem;font:750 .98rem/1.2 system-ui;cursor:pointer;flex:1 1 7rem}
+#crown-run button:hover{background:white;border-color:white}
+#crown-run button:active{transform:translateY(2px);box-shadow:none}
+#crown-run #run-replay{background:transparent;color:#fff7e8;box-shadow:none;border-color:#fff7e878}
+#crown-run a:hover{color:var(--gold)}
+#crown-run #run-skip{font-size:.94rem;display:inline-block;padding:.75rem 0 .25rem;color:#dcf4dd}
+#run-promo{margin-top:.75rem}
+#crown-run .stores{gap:.55rem}
+#crown-run .stores a{min-width:0;flex:1;padding:.55rem .2rem;background:var(--cream);color:#103c39;text-align:center;font-size:1.02rem}
+#crown-run .stores small{color:#006861;font-size:.72rem}
+#crown-run .stores a:hover{background:var(--gold);color:#103c39}
+#crown-run #run-status{font-size:.9rem;margin-top:.6rem;color:#dcf4dd}
+#crown-run #run-status:empty{margin:0}
+#crown-run #run-manual{display:block;width:100%;font-size:1rem;min-height:6rem;margin-top:.6rem;padding:.5rem;border-radius:.38rem}
+#crown-run .run-figure{animation:run-in .35s ease-out both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes run-in{0%{opacity:.3;transform:translateY(-6px)}75%{transform:translateY(2px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#crown-run .run-figure{animation:none}}
+@media(max-width:780px){#crown-run{max-width:33rem}#crown-run .run-layout{grid-template-columns:minmax(0,1fr);gap:.95rem}#crown-run .run-top{margin-bottom:.77rem}#crown-run figcaption{margin-top:.45rem;font-size:.74rem}#crown-run button{font-size:.94rem}#crown-run .run-stage{max-height:13.5rem;background:#5299bf}#run-copy{margin:.5rem 0 .82rem}}
+@media(max-width:355px){#run-link{padding:.6rem}#run-link svg{width:1.6rem}#run-link strong{font-size:1.07rem}#run-link small{font-size:.75rem}#crown-run .run-buttons{gap:.45rem}#crown-run button{flex-basis:6.3rem}}
+
 </style>
 </head>
 <body>
@@ -225,6 +266,18 @@ footer .links{flex-wrap:wrap}
 <a href="https://apps.apple.com/app/id6813875160"><small>Get it for iPhone</small>App Store</a>
 <a href="https://play.google.com/store/apps/details?id=com.jamorley.littlebanner&amp;referrer=utm_source%3Dlittle_banner_site%26utm_medium%3Dreferral%26utm_campaign%3Dlaunch"><small>Get it for Android</small>Google Play</a>
 </div>
+<a id="run-link" href="#crown-run" hidden>
+  <svg viewBox="0 0 80 64" aria-hidden="true">
+            <g stroke="#643b22" stroke-width="3.6" stroke-linejoin="round">
+              <path fill="#ffc94e" d="M13 45 6 12 25 28 40 6 55 28 74 12 67 45Z"/>
+              <rect x="12" y="45" width="56" height="11" rx="3" fill="#ffdf84"/>
+              <circle cx="40" cy="32" r="6" fill="#e5553c"/>
+              <g fill="#fff3aa"><circle cx="7" cy="12" r="4.5"/><circle cx="40" cy="6" r="4.5"/><circle cx="73" cy="12" r="4.5"/></g>
+            </g>
+          </svg>
+  <span><strong>Play The Crown Run</strong><small>Three quick choices. Can you win all three?</small></span><b aria-hidden="true">→</b>
+</a>
+
 <div class="play-links">
 <a href="#daily" hidden>Play today’s orders</a>
 <a href="#challenge"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V2m0 1h14l-4 4 4 4H3" fill="#ffd171"/></svg>Try the bridge puzzle</a>
@@ -232,6 +285,62 @@ footer .links{flex-wrap:wrap}
 </div>
 <small class="availability">The game is in English. If the store doesn’t open, search for “Little Banner” in your app store.</small>
 </section>
+<section class="wrap" id="crown-run" aria-labelledby="run-title" hidden>
+  <div class="run-top">
+    <strong><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#run-crown"/></svg>The Crown Run</strong>
+    <span id="run-stats"></span>
+  </div>
+  <div class="run-layout">
+    <figure>
+      <svg class="run-stage" viewBox="0 0 456 204" role="img" aria-labelledby="run-alt">
+        <title id="run-alt">Two soldiers stand at a fork in the road.</title>
+        <defs>
+          <symbol id="run-crown" viewBox="0 0 80 64">
+            <g stroke="#643b22" stroke-width="3.6" stroke-linejoin="round">
+              <path fill="#ffc94e" d="M13 45 6 12 25 28 40 6 55 28 74 12 67 45Z"/>
+              <rect x="12" y="45" width="56" height="11" rx="3" fill="#ffdf84"/>
+              <circle cx="40" cy="32" r="6" fill="#e5553c"/>
+              <g fill="#fff3aa"><circle cx="7" cy="12" r="4.5"/><circle cx="40" cy="6" r="4.5"/><circle cx="73" cy="12" r="4.5"/></g>
+            </g>
+          </symbol>
+          <symbol id="run-flag" viewBox="0 0 60 78">
+            <ellipse cx="14" cy="71" rx="14" ry="5" fill="#2d412f" opacity=".32"/>
+            <path stroke="#643d23" d="M14 71V5" stroke-width="5" stroke-linecap="round"/>
+            <path fill="currentColor" stroke="#533820" stroke-width="3" stroke-linejoin="round" d="M15 9h40l-9 13 9 13H15Z"/>
+            <path fill="#fff6dd" d="m28 22 6-7 6 7-6 7Z"/>
+          </symbol>
+          <symbol id="run-tile" viewBox="0 0 106 120">
+            <path d="M53 7 103 35V90L53 118 3 90V35Z" stroke="#443a2b" stroke-width="3" fill="#ad7942"/>
+            <path d="M53 2 103 30V84L53 112 3 84V30Z" fill="currentColor" stroke="#35493d" stroke-width="3"/>
+            <path d="M7 33 53 7 98 33" stroke="#fff3bb" stroke-width="3" fill="none" opacity=".67"/>
+            <path d="m8 71 25 8 48-17 18 7v12L53 107 8 81" fill="#355936" opacity=".1"/>
+          </symbol>
+        </defs>
+        <rect width="456" height="204" fill="#539bbd"/>
+        <rect width="456" height="204" fill="url(#lb-waves)"/>
+        <g id="run-map"></g>
+      </svg>
+      <figcaption>Illustrated puzzles by the Little Banner developers. AI helped with the game and artwork.</figcaption>
+    </figure>
+    <div>
+      <div id="run-kicker"></div>
+      <h2 id="run-title" tabindex="-1" aria-describedby="run-copy"></h2>
+      <p id="run-copy"></p>
+      <div class="run-buttons">
+        <button type="button" id="run-a"></button>
+        <button type="button" id="run-b"></button>
+        <button type="button" id="run-next" hidden></button>
+        <button type="button" id="run-share" hidden>Share score</button>
+        <button type="button" id="run-replay" hidden>Play again</button>
+      </div>
+      <p role="status" id="run-status"></p>
+      <textarea aria-label="Score and challenge link" id="run-manual" readonly hidden></textarea>
+      <div id="run-promo" hidden></div>
+      <a href="#play" id="run-skip">Get Little Banner free</a>
+    </div>
+  </div>
+</section>
+
 <section class="dark block" aria-label="Bridge puzzle and gameplay trailer">
 <div class="wrap split">
 <section id="challenge" aria-labelledby="puzzle-title">
@@ -430,6 +539,8 @@ footer .links{flex-wrap:wrap}
   routes.set('tiktok', ['tiktok', 'organic', 'lb_tt_profile']);
   routes.set('facebook', ['facebook', 'organic', 'lb_fb_profile']);
   routes.set('share', ['player', 'referral', 'lb_daily_share']);
+  routes.set('run', ['little_banner_site', 'organic', 'lb_crown_run']);
+  routes.set('duel', ['player', 'referral', 'lb_crown_share']);
   for (let i = 1; i <= 24; i++) {
     const code = 'c' + String(i).padStart(2, '0');
     routes.set(code, ['creator', 'referral', 'lb_' + code]);
@@ -648,6 +759,172 @@ footer .links{flex-wrap:wrap}
   daily.hidden = false;
   document.querySelector('.play-links a[href="#daily"]').hidden = false;
 })();
+
+// A new challenge uses the original game pieces. Every round is a fresh position.
+(() => {
+  const get = id => document.getElementById('run-' + id);
+  const panel = document.getElementById('crown-run');
+  const rounds = [
+    {
+      tag: 'The fork', title: 'Can you take both flags?',
+      clue: 'Two Privates are ready. Each soldier can capture one empty hex this turn. Do you merge them into a single Veteran or send one down each path?',
+      choices: ['Merge them', 'Split up'], correct: 1,
+      yes: 'Both flags are yours.', no: 'The second flag slips away.',
+      answer: 'Each Private takes one flag. A Veteran is stronger but can only take one hex per turn.',
+      alt: 'Two teal Privates face two unguarded flags on separate paths.'
+    },
+    {
+      tag: 'The toll bridge', title: 'Who gets past the guard?',
+      clue: 'This time there’s only one crossing. Your two Privates each have strength 1. The guard also has 1 and wins a tie. A Veteran has 2.',
+      choices: ['Merge the pair', 'Send one first'], correct: 0,
+      yes: 'The bridge is yours.', no: 'The guard blocks you.',
+      answer: 'The Veteran can attack straight after merging. Strength 2 beats 1. Sending Privates one at a time leaves each facing a tie.',
+      alt: 'Two teal Privates face a single red guard at a wooden bridge.'
+    },
+    {
+      tag: 'The last coin', title: 'Can you afford a recruit?',
+      clue: 'You have 10 gold. Payday brings 7 more. Your Veteran costs 6 per turn. A new Private costs 10 now and 2 on payday. No more land is available this turn.',
+      choices: ['Hire now', 'Keep the gold'], correct: 1,
+      yes: 'You keep your army.', no: 'One coin short!',
+      answer: 'Hiring leaves 7 to pay 8 in wages, so everyone in this territory leaves. Wait and you keep the Veteran with 11 gold to spare.',
+      alt: 'One teal Veteran, 10 saved, 7 income and 6 in wages.'
+    }
+  ];
+  const ns = 'http://www.w3.org/2000/svg';
+  const map = get('map');
+  const title = get('title');
+  let stage = 0, score = 0, revealed = false, session = 0;
+  function add(name, props, words) {
+    const node = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(props)) node.setAttribute(key, value);
+    if (words) node.textContent = words;
+    map.append(node);
+  }
+  function place(id,x,y,w,h=w,color='#ffcb54',piece=false) {
+    add('use',{href:'#'+id,x,y,width:w,height:h,color,class:piece?'run-figure':''});
+  }
+  const ink = '#103c39', cream = '#fffae9', teal = '#7cc9a9', field = '#d3dc83';
+  function word(x,y,str,size=20,colour=cream){
+    add('text',{x,y,fill:colour,'text-anchor':'middle','font-family':'system-ui,sans-serif','font-size':size,'font-weight':750},str);
+  }
+  function draw(pick) {
+    map.replaceChildren();
+    const q = rounds[stage], done = revealed, ok = q.correct === pick;
+    get('alt').textContent = done ? (ok ? q.yes : q.no) + ' ' + q.answer : q.alt;
+    if (stage === 0) {
+      add('path',{d:'M-20 -5H152L189 40H305L345 -5H470V209H345L305 164H187L154 209H-20Z', fill:'#8bbd79',stroke:'#c2e3bc','stroke-width':7});
+      for (const y of [58,148]) add('path',{d:'M65 102 Q200 102 257 '+y+' H398',stroke:'#ffdf9b','stroke-linecap':'round','stroke-width':24,fill:'none'});
+      place('run-tile',58,46,106,120,teal);
+      for (let j=0;j<2;j++){
+        const captured = done && (ok || j===0);
+        place('run-tile',292,1+j*96,92,104,captured?teal:field);
+        place('run-flag',348,9+j*96,51,68,captured?'#048b7e':'#ffd367');
+        if(captured)place(ok?'lb-private':'lb-veteran',283,1+96*j,93,93,teal,true);
+      }
+      if(!done){place('lb-private',31,34,111,111);place('lb-private',82,63,112,112)}
+    } else if(stage===1){
+      add('path',{d:'M-10 -8H133L174 44 158 100 183 150 133 213H-10ZM475 -8H333L286 50 303 98 283 157 321 214H475Z',fill:'#9ecc7d',stroke:'#cfedc8','stroke-width':8});
+      add('path',{d:'M130 93Q228 120 325 93V136Q228 162 130 136Z',stroke:'#643c2c',fill:'url(#lb-planks)','stroke-width':4});
+      for(const x of [131,320])add('rect',{x,y:78,width:9,height:69,rx:3,stroke:'#58321d',fill:'#bf8448','stroke-width':2});
+      place('run-tile',39,49,106,120,teal);
+      place('run-tile',305,49,106,120,ok?teal:'#ff9674');
+      if(!ok){place('lb-private',6,33,121,121);place('lb-private',54,55,129,129)}
+      place(ok?'lb-veteran':'lb-guard',285,12,148,148,teal,true);
+      place('run-flag',394,23,48,66,ok?'#068271':'#e56a45');
+    } else {
+      add('rect',{x:16,y:15,width:424,height:174,rx:18,fill:ink,stroke:'#ffdc88','stroke-width':3});
+      place('lb-veteran',15,31,133,133,teal,true);
+      if(done&&!ok)place('lb-private',78,62,92,92,teal,true);
+      const bills = !done ? [['Saved','10'],['Income','+7'],['Wages','−6']] : ok ? [['Saved','10'],['Payday','+7 − 6'],['Left','11']] : [['After hire','0'],['Payday','+7 − 8'],['Short','1']];
+      bills.forEach(([k,v],j)=>{word(224,64+51*j,k,20);word(367,64+51*j,v,25,'#ffdf93')});
+    }
+  }
+  function focus(){
+    title.focus({preventScroll:true});
+    const r = panel.getBoundingClientRect();
+    if(r.top<0 || r.bottom>window.innerHeight)panel.scrollIntoView({block:'start'});
+  }
+  function show(pick, move=true){
+    const q=rounds[stage], ok=pick===q.correct;
+    revealed=pick!==undefined;
+    if(ok)score++;
+    get('stats').textContent='Score '+score+' / 3';
+    get('kicker').textContent='Order '+(stage+1)+' of 3 · '+q.tag;
+    title.textContent = !revealed ? q.title : (ok ? q.yes : q.no);
+    get('copy').textContent = revealed ? q.answer : q.clue;
+    draw(pick);
+    ['a','b'].forEach((key,i)=>{
+      get(key).hidden=revealed;
+      get(key).textContent=q.choices[i];
+    });
+    get('next').hidden=!revealed;
+    get('next').textContent=stage===2?'See my score':'Next order →';
+    get('promo').hidden=get('replay').hidden=get('share').hidden=true;
+    get('skip').hidden=false;
+    get('manual').hidden=true;
+    get('status').textContent='';
+    if(move)focus();
+  }
+  function finish(){
+    get('kicker').textContent='The Crown Run · '+score+' of 3';
+    title.textContent=['Rally your troops!','One flag secured.','Almost royalty.','You won the crown!'][score];
+    get('copy').textContent='Can a friend beat your score? Try the full campaign with 25 free offline missions on iPhone and Android.';
+    if(score===3)get('copy').textContent='Can a friend match you? Take on 25 free offline missions on iPhone and Android.';
+    get('next').hidden=get('skip').hidden=true;
+    get('promo').hidden=get('replay').hidden=get('share').hidden=false;
+    map.replaceChildren();
+    get('alt').textContent='Your score is '+score+' out of 3.';
+    add('path',{d:'M-6 162Q106 102 226 151T465 136V211H-6Z',fill:'#90c37a',stroke:'#d4e7aa','stroke-width':7});
+    place('lb-private',12,49,133,133,teal,true);place('lb-veteran',309,38,151,151,teal,true);
+    place('run-crown',172,17,112,88,'#ffcb54',true);
+    add('rect',{x:153,y:110,width:150,height:66,rx:14,fill:ink,stroke:'#ffcc64','stroke-width':3});
+    word(228,156,score+' / 3',38);
+    focus();
+  }
+  function choose(pick){if(!revealed)show(pick)}
+  get('a').onclick=()=>choose(0);
+  get('b').onclick=()=>choose(1);
+  get('next').onclick=()=>{
+    if(!revealed || get('next').hidden)return;
+    if(stage===2){finish();return}
+    stage++;show();
+  };
+  get('replay').onclick=()=>{session++;stage=score=0;show()};
+  get('share').onclick=async()=>{
+    const instance=session;
+    const link=new URL(location.pathname,location.origin);
+    link.searchParams.set('from','duel');
+    link.hash='crown-run';
+    const text='I scored '+score+'/3 on The Crown Run in Little Banner. '+(score===3?'Can you match it?':'Can you beat it?');
+    get('status').textContent='';
+    get('manual').hidden=true;
+    if(navigator.share){
+      try{await navigator.share({title:'Little Banner · The Crown Run',text,url:link.href});return}
+      catch(e){if(e.name==='AbortError')return}
+    }
+    if(instance!==session)return;
+    const full=text+' '+link.href;
+    try{
+      await navigator.clipboard.writeText(full);
+      if(instance===session)get('status').textContent='Score and challenge link copied.';
+    }catch(e){
+      if(instance!==session)return;
+      get('manual').value=full;get('manual').hidden=false;get('manual').select();
+      get('status').textContent='Copy your score and link below.';
+    }
+  };
+  get('promo').append(document.querySelector('#play .stores').cloneNode(true));
+  show(undefined,false);
+  get('link').hidden=false;
+  function openRun(){
+    if(location.hash!=='#crown-run')return;
+    panel.hidden=false;focus();
+  }
+  get('link').onclick=()=>{panel.hidden=false};
+  window.addEventListener('hashchange',openRun);
+  openRun();
+})();
+
 </script>
 </body>
 </html>
