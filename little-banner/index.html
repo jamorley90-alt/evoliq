@@ -543,7 +543,7 @@ footer .links{flex-wrap:wrap}
   routes.set('share', ['player', 'referral', 'lb_daily_share']);
   routes.set('run', ['little_banner_site', 'organic', 'lb_crown_run']);
   routes.set('duel', ['player', 'referral', 'lb_crown_share']);
-  for (let i = 1; i <= 24; i++) {
+  for (let i = 1; i <= 75; i++) {
     const code = 'c' + String(i).padStart(2, '0');
     routes.set(code, ['creator', 'referral', 'lb_' + code]);
   }
