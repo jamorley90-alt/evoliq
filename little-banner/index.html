@@ -31,6 +31,16 @@ img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.09em}
 a:hover,summary:hover{color:var(--coral)}
 .availability{display:block;font-size:.86rem;margin:.9rem auto 0}
+.press-review{display:flex;align-items:center;gap:1.5rem;max-width:43rem;margin:1.6rem auto 0;padding-top:1.4rem;border-top:1px solid var(--line);text-align:left;text-decoration:none;scroll-margin-top:1rem}
+.press-review>svg{display:block;flex:none;max-width:100%;height:auto}
+.review-quote{display:block;font:italic 1.2rem/1.35 var(--book);text-wrap:balance}
+.review-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.2rem;margin-top:.55rem;font-size:.92rem}
+.review-read{color:var(--teal);text-decoration:underline;text-underline-offset:.22em;font-weight:700}
+.press-review:hover .review-read{color:var(--coral)}
+@media(max-width:41rem){
+.press-review{flex-direction:column;gap:.85rem;text-align:center}
+.review-meta{justify-content:center;column-gap:1rem}
+}
 .news{border-top:1px solid var(--line);padding:2rem 0 2.5rem}
 .news h2{font-size:1.8rem}
 .news ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.3rem;margin:1.1rem 0 0;padding:0}
@@ -286,6 +296,20 @@ footer .links{flex-wrap:wrap}
 <a class="watch" href="#trailer"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2 18 10 5 18Z"/></svg>Watch 15 seconds of gameplay</a>
 </div>
 <small class="availability">The game is in English. If the store doesn’t open, search for “Little Banner” in your app store.</small>
+<a class="press-review" id="hand-daily" href="https://reviews.handdaily.com/games/little-banner/" rel="noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" width="180" height="56" viewBox="0 0 180 56" role="img" aria-label="Featured on Hand Daily Reviews">
+    <title>Featured on Hand Daily Reviews</title>
+    <rect x="0.75" y="0.75" width="178.5" height="54.5" rx="10" ry="10" fill="#F5F2EA" stroke="#C58F1E" stroke-width="1.5"/>
+    <rect x="17" y="12" width="21" height="32" rx="3.5" ry="3.5" fill="none" stroke="#0F0F14" stroke-width="2.4"/>
+    <circle cx="27.5" cy="28" r="4" fill="#D4A036"/>
+    <text x="50" y="23" font-family="Arial, Helvetica, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#8A5F0A" textLength="68" lengthAdjust="spacingAndGlyphs">FEATURED ON</text>
+    <text x="50" y="41" font-family="Arial, Helvetica, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0F0F14" textLength="112" lengthAdjust="spacingAndGlyphs">Hand Daily Reviews</text>
+  </svg>
+  <span class="review-copy">
+    <span class="review-quote">“A thoughtful, generous little strategy game that turns army upkeep into the main puzzle.”</span>
+    <span class="review-meta"><span>Editorial score <strong>7.4/10</strong></span><span class="review-read">Read the review <span aria-hidden="true">→</span></span></span>
+  </span>
+</a>
 </section>
 <section class="wrap" id="crown-run" aria-labelledby="run-title" hidden>
   <div class="run-top">
